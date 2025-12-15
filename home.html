@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jobify.pk | Find Highest Paying Jobs</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#f5f7fb;
+}
+
+/* ================= NAVBAR ================= */
+header{
+  background:#fff;
+  border-bottom:1px solid #ddd;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:bold;
+  color:#555;
+}
+
+.logo span{
+  color:#007bff; /* Changed to blue */
+}
+
+nav a{
+  margin-left:25px;
+  text-decoration:none;
+  color:#333;
+  font-size:16px;
+}
+
+nav a.active{
+  color:#007bff; /* Changed to blue */
+  font-weight:bold;
+}
+
+nav a.login{
+  font-weight:bold;
+}
+
+/* ================= HERO ================= */
+.hero{
+  background:#007bff; /* Changed to blue */
+  color:#fff;
+  padding:80px 20px;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:44px;
+  margin-bottom:15px;
+}
+
+.hero p{
+  font-size:18px;
+  max-width:900px;
+  margin:0 auto 35px;
+  line-height:1.6;
+}
+
+/* ================= SEARCH BAR ================= */
+.search-box{
+  max-width:900px;
+  margin:0 auto;
+  display:flex;
+  background:#fff;
+  border-radius:6px;
+  overflow:hidden;
+}
+
+.search-box input{
+  flex:1;
+  padding:18px;
+  border:none;
+  font-size:16px;
+}
+
+.search-box button{
+  background:#0056b3; /* Changed to darker blue */
+  border:none;
+  padding:0 35px;
+  font-size:16px;
+  font-weight:bold;
+  color:#fff;
+  cursor:pointer;
+}
+
+.search-box button:hover{
+  background:#003f7f; /* Darker hover */
+}
+
+/* ================= CONTENT ================= */
+.content{
+  background:#fff;
+  padding:60px 20px;
+}
+
+.content p{
+  max-width:1000px;
+  margin:0 auto;
+  font-size:17px;
+  line-height:1.8;
+  text-align:center;
+  color:#333;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  header{
+    flex-direction:column;
+  }
+
+  nav{
+    margin-top:10px;
+  }
+
+  .hero h1{
+    font-size:32px;
+  }
+
+  .search-box{
+    flex-direction:column;
+  }
+
+  .search-box button{
+    width:100%;
+    padding:15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <div class="logo">Jobify<span>.pk</span></div>
+  <nav>
+    <a href="#" class="active">Home</a>
+    <a href="#">Blog</a>
+    <a href="#">Companies</a>
+    <a href="#">About</a>
+    <a href="#">Resumes</a>
+    <a href="login.html" class="login">Login</a>
+  </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <h1>Highest Paying Jobs, Resumes, & Career Insights</h1>
+  <p>
+    Get detailed salary information, career development insights, and stay updated
+    with the newest government and private sector jobs in Pakistan.
+  </p>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Enter job title">
+    <button id="searchBtn">SEARCH NOW</button>
+  </div>
+</section>
+
+<!-- CONTENT SECTION -->
+<section class="content">
+  <p>
+    Search Jobify.pk for top paying jobs in Pakistan, including in-depth Govt jobs listings,
+    authentic opportunities, and informative career tips for male and female job seekers.
+    Learn the newest government and private sector job information, salary details,
+    critical career development information. Get answers to leading questions regarding
+    the best jobs and careers in Pakistan today.
+  </p>
+</section>
+
+<script>
+  // Redirect to index page on search
+  document.getElementById('searchBtn').addEventListener('click', function() {
+    const query = document.getElementById('searchInput').value;
+    // You can pass search query as parameter if needed
+    window.location.href = 'index.html?search=' + encodeURIComponent(query);
+  });
+</script>
+
+</body>
+</html>

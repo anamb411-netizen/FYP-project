@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jobify.pk | Job Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f5f7fb}
+
+/* NAVBAR */
+header{background:#fff;border-bottom:1px solid #ddd}
+.nav{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px;
+}
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:#f97316;
+  text-decoration:none;
+}
+.nav ul{list-style:none;display:flex;gap:20px;align-items:center}
+.nav a{text-decoration:none;color:#333;font-weight:500}
+
+/* DROPDOWN */
+.dropdown{position:relative;}
+.dropdown-menu{
+  display:none;
+  position:absolute;
+  top:35px;
+  left:0;
+  background:#fff;
+  border:1px solid #ddd;
+  border-radius:6px;
+  min-width:180px;
+  box-shadow:0 5px 15px rgba(0,0,0,.15);
+  z-index:100;
+}
+.dropdown-menu a{
+  display:block;
+  padding:10px 15px;
+}
+.dropdown-menu a:hover{
+  background:#f97316;
+  color:#fff;
+}
+.dropdown:hover .dropdown-menu{display:block}
+
+/* HERO */
+.hero{background:#f97316;color:#fff;padding:70px 20px}
+.hero-box{text-align:center;max-width:1200px;margin:auto}
+.hero h1{font-size:36px;margin-bottom:15px}
+.search{
+  display:flex;
+  max-width:700px;
+  margin:auto;
+  background:#fff;
+  border-radius:6px;
+  overflow:hidden;
+}
+.search input{flex:1;padding:15px;border:none}
+.search button{
+  background:#22c55e;
+  color:#fff;
+  border:none;
+  padding:0 30px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* SECTION */
+.section{max-width:1200px;margin:60px auto;padding:0 20px}
+.section h2{text-align:center;margin-bottom:30px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.card{
+  background:#fff;
+  padding:25px;
+  border-radius:8px;
+  box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+.card h3{color:#f97316}
+
+/* JOB */
+.job{display:flex;justify-content:space-between;align-items:center}
+.apply{
+  background:#f97316;
+  color:#fff;
+  padding:8px 15px;
+  border-radius:4px;
+  text-decoration:none;
+}
+
+/* FOOTER */
+footer{
+  background:#0f172a;
+  color:#fff;
+  padding:30px;
+  text-align:center;
+  margin-top:60px;
+}
+footer a{
+  color:#cbd5f5;
+  text-decoration:none;
+  margin:0 10px;
+}
+footer a:hover{color:#fff}
+</style>
+
+<script>
+function searchJobs(){
+  const query=document.getElementById('searchInput').value.toLowerCase();
+  const cards=document.querySelectorAll('.card');
+  let found=false;
+
+  cards.forEach(card=>{
+    if(card.innerText.toLowerCase().includes(query) && query!==""){
+      card.style.display="block";
+      found=true;
+    }else if(query!==""){
+      card.style.display="none";
+    }else{
+      card.style.display="block";
+    }
+  });
+
+  if(!found && query!==""){
+    alert("No job or category found");
+  }
+}
+
+function applyJob(){
+  window.location.href="login.html";
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<div class="nav">
+  <!-- LOGO → HOME -->
+  <a href="index.html" class="logo">Jobify.pk</a>
+
+  <ul>
+    <li class="dropdown">
+      <a href="#">About ▾</a>
+      <div class="dropdown-menu">
+        <a href="about-us.html">About Us</a>
+        <a href="contact-us.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+      </div>
+    </li>
+
+    <li><a href="jobs.html">Jobs</a></li>
+    <li><a href="companies.html">Companies</a></li>
+    <li><a href="resumes.html">Resumes</a></li>
+    <li><a href="login.html">Login</a></li>
+  </ul>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-box">
+  <h1>Find Your Dream Job in Pakistan</h1>
+  <div class="search">
+    <input id="searchInput" placeholder="Search IT, Government, Marketing...">
+    <button onclick="searchJobs()">Search Now</button>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<h2>Popular Categories</h2>
+<div class="grid">
+  <div class="card"><h3>IT Jobs</h3><p>Software, Web</p></div>
+  <div class="card"><h3>Government Jobs</h3><p>Federal & Provincial</p></div>
+  <div class="card"><h3>Banking Jobs</h3><p>Finance</p></div>
+  <div class="card"><h3>Education</h3><p>Teaching</p></div>
+  <div class="card"><h3>Healthcare</h3><p>Medical</p></div>
+  <div class="card"><h3>Engineering</h3><p>Civil, Electrical</p></div>
+  <div class="card"><h3>Marketing</h3><p>Sales</p></div>
+  <div class="card"><h3>Remote Jobs</h3><p>Work from home</p></div>
+</div>
+</section>
+
+<section class="section">
+<h2>Latest Jobs</h2>
+<div class="grid">
+  <div class="card job">
+    <div><h3>Frontend Developer</h3><p>Karachi</p></div>
+    <a class="apply" onclick="applyJob()">Apply</a>
+  </div>
+  <div class="card job">
+    <div><h3>Data Analyst</h3><p>Lahore</p></div>
+    <a class="apply" onclick="applyJob()">Apply</a>
+  </div>
+</div>
+</section>
+ 
+
+<footer>
+  © 2025 Jobify.pk |
+    <a href="privacy.html">Privacy Policy</a> 
+  <a href="disclaimer.html">Disclaimer</a> 
+  <a href="contact.html">Contact Us</a>
+  <a href="about.html">About Us</a>
+</footer>
+
+</body>
+</html>

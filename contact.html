@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Us – Jobify.pk</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f5f7fb;
+  padding:40px;
+}
+
+.container{
+  max-width:700px;
+  margin:auto;
+  background:#fff;
+  padding:40px;
+  border-radius:8px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+h1{color:#f97316}
+
+input, textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border:1px solid #ddd;
+  border-radius:5px;
+  font-size:14px;
+}
+
+button{
+  background:#f97316;
+  color:#fff;
+  border:none;
+  padding:12px;
+  width:100%;
+  font-size:16px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ea580c;
+}
+
+.success-msg{
+  display:none;
+  margin-top:20px;
+  padding:12px;
+  background:#ecfdf5;
+  color:#065f46;
+  border:1px solid #6ee7b7;
+  border-radius:5px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Contact Us</h1>
+  <p>If you have any questions, suggestions, or issues, feel free to contact us.</p>
+
+  <form id="contactForm">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+
+  <div class="success-msg" id="successMsg">
+    ✅ Your message has been sent successfully!
+  </div>
+
+  <p>Email: support@jobify.pk</p>
+  <p>Website: https://jobify.pk</p>
+</div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault(); // stop page reload
+
+  // clear form fields
+  this.reset();
+
+  // show success message
+  document.getElementById("successMsg").style.display = "block";
+});
+</script>
+
+</body>
+</html>
